@@ -23,6 +23,16 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+            // v1 + v2: some phone installers (MIUI, older file managers) reject v2-only APKs
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // JNA ships libraries for CPUs no modern phone uses
+            excludes += setOf("lib/mips/**", "lib/mips64/**", "lib/armeabi/**")
         }
     }
 
