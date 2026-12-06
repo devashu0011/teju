@@ -33,3 +33,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Teju: keep the fixed debug signing key so new APKs install over old ones
+!app/teju-debug.keystore
